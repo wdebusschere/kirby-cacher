@@ -1,6 +1,6 @@
 # Kirby Cacher
 
-[![Tests](https://github.com/wdebusschere/kirby-cacher/actions/workflows/php.yml/badge.svg)](https://github.com/wdebusschere/kirby-cacher/actions/workflows/php.yml) ![Kirby 5](https://img.shields.io/badge/Kirby-5-green.svg) ![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![Tests](https://github.com/wdebusschere/kirby-cacher/actions/workflows/php.yml/badge.svg)](https://github.com/wdebusschere/kirby-cacher/actions/workflows/php.yml) ![Kirby 5 and 6](https://img.shields.io/badge/Kirby-5%20%7C%206-green.svg) ![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 A Cache Manager for the [Kirby](https://getkirby.com) Panel: stats and a Clear Cache button for the file cache, the Redis pages cache and any named cache namespaces.
 
@@ -38,7 +38,7 @@ The plugin id, API routes, site methods and the Panel menu entry are unchanged.
 
 ## Requirements
 
-- Kirby 5. Kirby 5.5 or later is recommended: from that version Kirby's own Redis `flush()` is scoped to the site's key prefix. On older versions Kirby itself still runs `FLUSHDB` whenever it clears the pages cache (for example after a content change in the Panel); this plugin's button is prefix-scoped on every version.
+- Kirby 5 or Kirby 6 (PHP 8.2 or later on Kirby 5, PHP 8.3 or later on Kirby 6). On Kirby 5, version 5.5 or later is recommended: from that version Kirby's own Redis `flush()` is scoped to the site's key prefix. On older versions Kirby itself still runs `FLUSHDB` whenever it clears the pages cache (for example after a content change in the Panel); this plugin's button is prefix-scoped on every version.
 - For the Redis stats and clearing: the [phpredis](https://github.com/phpredis/phpredis) extension, version 6 or later, which Kirby's Redis cache driver needs anyway.
 
 ## Configuration
@@ -169,6 +169,12 @@ A Redis database is frequently shared: several sites on one hosting account, or 
 ```bash
 composer install
 REDIS_HOST=127.0.0.1 REDIS_DB=15 composer test
+```
+
+`composer install` picks the newest Kirby your PHP version allows. To run the tests against Kirby 5:
+
+```bash
+composer update --with getkirby/cms:^5.5
 ```
 
 Without `REDIS_HOST` the Redis tests are skipped. The Redis test database must be empty; the tests refuse to run against one that is not.
