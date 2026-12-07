@@ -8,6 +8,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Kirby 6 support.** The plugin runs unchanged on Kirby 5 and Kirby 6; the
+  test suite runs against both in CI (PHP 8.2 to 8.5).
 - **Warm Up Cache** button in the Panel: requests every published page in
   every language anonymously so the pages cache (file or Redis) is filled
   right after a clear. Runs in batches with a progress bar.
